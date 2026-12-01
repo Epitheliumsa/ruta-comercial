@@ -2374,5 +2374,25 @@ window.CIRCULARES = [
   "excluidos": [],
   "todos": false,
   "interna": false
+ },
+ {
+  "c": "2026-046",
+  "tipo": "Alcance",
+  "nombre": "Alcance circular 2026-045: cuotas reales de noviembre y diciembre",
+  "grupo": "Todos",
+  "dirigida": "Fuerza de ventas (Zona Sur, Zona Norte, Zona Desarrollo y Clientes Especiales)",
+  "producto": "Venta total de la compañía (todas las líneas)",
+  "ini": "2026-11-01",
+  "fin": "2026-12-31",
+  "objetivo": "Corregir las cuotas de la circular 2026-045 con las cuotas reales de noviembre y diciembre de 2026, que reemplazan a las publicadas. Cuotas de noviembre / diciembre / bimestre: Zona Sur (Yunelis Caballero) $85.073.202 / $95.819.294 / $180.892.496; Zona Norte (Lizeth Ramos) $72.751.803 / $81.854.327 / $154.606.130; Zona Desarrollo (Maryi Castro) $28.632.219 / $32.127.880 / $60.760.099; Clientes Especiales (Jennifer Herrera) $170.024.103 / $184.139.853 / $354.163.956; total compañía $356.481.327 / $393.941.353 / $750.422.680.",
+  "resumen": "Alcance a la circular 2026-045 (Concurso por cumplimiento de cuota: Noviembre y Diciembre): las cuotas reales de cada zona reemplazan a las publicadas en esa circular. El resto no cambia. Cada mes se evalúa y se premia por separado, sobre el salario básico del vendedor: menos del 95% de la cuota, sin premio; desde el 95% hasta el 110%, 50% del salario básico; más del 110%, 100% del salario básico. Bonos del bimestre: $500.000 si la zona cumple el 100% o más de la cuota sumada de noviembre y diciembre (cada zona por separado); si la compañía cumple el 100% o más de su cuota sumada, $500.000 para cada zona y $1.000.000 para la Coordinadora Comercial. El cumplimiento se mide como venta neta del mes frente a la cuota real de la zona.",
+  "obs": "Reemplaza las cuotas de la 2026-045; premios, bonos y fechas de pago siguen iguales (premio de noviembre el 15/12/2026; premio de diciembre y bonos el 15/01/2027). El total del bimestre puede variar $1 por aproximación.",
+  "pdf": "",
+  "productos": [],
+  "canales": [],
+  "clientes": [],
+  "excluidos": [],
+  "todos": false,
+  "interna": true
  }
 ];
