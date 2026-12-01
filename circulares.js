@@ -2341,5 +2341,38 @@ window.CIRCULARES = [
   "excluidos": [],
   "todos": false,
   "interna": true
+ },
+ {
+  "c": "2026-047",
+  "tipo": "Colocación",
+  "nombre": "Cierre Anticipado Epithelium",
+  "grupo": "Magistral de Pedido",
+  "dirigida": "Canales 10, 11, 13, 14, 20, 21, 31, 50, 61, 70, 71, 90",
+  "producto": "Magistral de Pedido; Producto Terminado; Magistral Individual",
+  "ini": "2026-12-01",
+  "fin": "2026-12-08",
+  "objetivo": "Impulsar una compra anticipada antes del receso de vacaciones, asegurando el abastecimiento de los clientes durante la temporada de vacaciones y fortaleciendo la relación comercial, con 5% de descuento y 15 días de plazo de pago adicional para pedidos incluidos en el sistema entre el 1 y el 8 de diciembre de 2026.",
+  "resumen": "Cierre Anticipado: experiencia de fin de año para asegurar la operación del cliente sin interrupciones. Descuento del 5% sobre el pedido total antes de IVA, matriculado en el sistema. Solo aplica a pedidos incluidos en el sistema (Odoo) entre el 1 y el 8 de diciembre de 2026; pasada esa fecha no aplica el descuento. El plazo adicional de 15 días aplica solo a 30 clientes Pareto (Bella Piel S.A.S., Kaili S.A.S., MD Support LTDA, Consultería Integral S.A.S, Derm@pharmacy S.A.S., Boston Medical Group de Colombia S.A.S., Centro Dermatológico Federico Lleras Acosta - CDFLL, Carolina Palacio S.A.S., entre otros) y lo solicita la Visitadora Comercial en cada pedido de Odoo, referenciando y adjuntando la circular.",
+  "obs": "Descuento 5% antes de IVA; plazo adicional de 15 días solo para clientes Pareto (30). Pedidos del 1 al 8/12/2026. Apoyos: carta informativa y WhatsApp, y flyer por WhatsApp. La carta de presentación es un borrador pendiente de actualizar a 2026.",
+  "pdf": "",
+  "productos": [],
+  "canales": [
+   "10",
+   "11",
+   "13",
+   "14",
+   "20",
+   "21",
+   "31",
+   "50",
+   "61",
+   "70",
+   "71",
+   "90"
+  ],
+  "clientes": [],
+  "excluidos": [],
+  "todos": false,
+  "interna": false
  }
 ];
