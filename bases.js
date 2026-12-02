@@ -564,16 +564,16 @@ function categorizarMateriasPrimas(pend) {
     return new Promise(resolve => {
         const opciones = (sel, vacio) => `<option value="">${vacio}</option>` + CATEGORIAS_MP.map(c => `<option${c === sel ? ' selected' : ''}>${esc(c)}</option>`).join('');
         abrirModal(`<div class="form-rc"><h2>Categorizar materias primas</h2>
-            <p>${pend.length} materia${pend.length === 1 ? '' : 's'} prima${pend.length === 1 ? '' : 's'} sin categoría. Dejé una sugerencia según su uso: confírmala o cámbiala. La categoría principal define el color.</p>
+            <p>${pend.length} materia${pend.length === 1 ? '' : 's'} prima${pend.length === 1 ? '' : 's'} sin categoría. Dejé una sugerencia según su uso: confírmala o cámbiala. La categoría principal define el color. <b>Los excipientes no se suben</b>: las que parecen excipientes ya salen marcadas como "No subir".</p>
             <div style="max-height:55vh;overflow:auto">${pend.map((m, i) => `<div style="border-bottom:1px solid #e2e6ea;padding:8px 0">
-                <label style="float:right;font-size:.85em;white-space:nowrap"><input type="checkbox" class="mp-omitir" data-i="${i}"> No subir</label>
+                <label style="float:right;font-size:.85em;white-space:nowrap"><input type="checkbox" class="mp-omitir" data-i="${i}"${sugerirCategoriaMP(m) === 'Excipientes' ? ' checked' : ''}> No subir</label>
                 <b>${esc(m['Referencia Interna'])} · ${esc(m['Nombre'])}</b>
                 <div style="font-size:.85em;color:#555;margin:2px 0 6px">${esc((m['Uso Terapéutico y Cosmético'] || '').slice(0, 160))}</div>
                 <select class="mp-cat" data-i="${i}" style="width:100%;margin-bottom:4px">${opciones(sugerirCategoriaMP(m), 'Elige la categoría principal…')}</select>
                 <select class="mp-cat2" data-i="${i}" style="width:100%">${opciones('', 'Categoría secundaria (opcional)')}</select></div>`).join('')}</div>
             <div class="form-botones"><button type="button" class="btn-secundario" id="mpCancelar">No subir</button><button type="button" class="btn-primario" id="mpGuardar">Categorizar y continuar</button></div></div>`);
         const omitir = [...document.querySelectorAll('.mp-omitir')];
-        omitir.forEach((c, i) => { c.onchange = () => { const f = c.closest('div'); f.style.opacity = c.checked ? '.45' : ''; f.querySelectorAll('select').forEach(x => { x.disabled = c.checked; }); }; });
+        omitir.forEach((c, i) => { c.onchange = () => { const f = c.closest('div'); f.style.opacity = c.checked ? '.45' : ''; f.querySelectorAll('select').forEach(x => { x.disabled = c.checked; }); }; if (c.checked) c.onchange(); });
         $('mpCancelar').onclick = () => { cerrarModal(); resolve(false); };
         $('mpGuardar').onclick = () => {
             const pr = [...document.querySelectorAll('.mp-cat')], se = [...document.querySelectorAll('.mp-cat2')];
@@ -606,10 +606,15 @@ async function subirMateriasPrimas() {
         // Las marcadas "No subir" no entran: si ya existían se queda como estaba, si eran nuevas no se agregan
         const omitidas = lista.filter(m => m.__omitir).length;
         for (let i = lista.length - 1; i >= 0; i--) if (lista[i].__omitir) { const antes = previo[lista[i]['Referencia Interna']]; if (antes) lista[i] = antes; else lista.splice(i, 1); }
+        // Los excipientes no se suben al Vademécum: se quitan todos los de categoría principal "Excipientes" (también los que ya estaban)
+        const antesExc = lista.length;
+        for (let i = lista.length - 1; i >= 0; i--) if (lista[i]['Categoria Principal'] === 'Excipientes') lista.splice(i, 1);
+        const excipientes = antesExc - lista.length;
+        if (lista.length < 50) return toast('Sin los excipientes quedan muy pocas materias primas: revisa el archivo');
         const nuevas = lista.filter(m => !previo[m['Referencia Interna']]).length, quitadas = Object.keys(previo).filter(r => !lista.some(m => m['Referencia Interna'] === r)).length;
         const porCat = {}; lista.forEach(m => { porCat[m['Categoria Principal']] = (porCat[m['Categoria Principal']] || 0) + 1; });
         if (!await dialogo({ titulo: 'Materias primas', aceptar: 'Subir', cancelar: 'No subir',
-            texto: `${lista.length} materias primas${Object.keys(previo).length ? ` (antes ${Object.keys(previo).length}: ${nuevas} nuevas, ${quitadas} que ya no vienen)` : ''}\nCategorizadas ahora: ${pend.length - omitidas} · con la categoría que ya tenían: ${heredadas}${omitidas ? ` · sin subir: ${omitidas}` : ''}\n${CATEGORIAS_MP.filter(c => porCat[c]).map(c => `${c}: ${porCat[c]}`).join(' · ')}\nReemplaza lo que ve el Vademécum.` })) return;
+            texto: `${lista.length} materias primas${Object.keys(previo).length ? ` (antes ${Object.keys(previo).length}: ${nuevas} nuevas, ${quitadas} que ya no vienen)` : ''}\nCategorizadas ahora: ${pend.length - omitidas} · con la categoría que ya tenían: ${heredadas}${omitidas ? ` · sin subir: ${omitidas}` : ''}${excipientes ? ` · excipientes omitidos: ${excipientes}` : ''}\n${CATEGORIAS_MP.filter(c => porCat[c]).map(c => `${c}: ${porCat[c]}`).join(' · ')}\nReemplaza lo que ve el Vademécum.` })) return;
         await guardarBaseServidor('materiasprimas', lista, `${lista.length} materias primas`);
         toast(`Materias primas actualizadas: ${lista.length}`);
     } catch (e) { toast('No se pudo subir las materias primas: ' + e.message); }
