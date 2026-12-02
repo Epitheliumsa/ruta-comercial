@@ -562,7 +562,7 @@ function leerMateriasPrimas(libro) {
 // Pantalla de categorización: una fila por cada materia que quedó sin categoría
 function categorizarMateriasPrimas(pend) {
     return new Promise(resolve => {
-        const opciones = (sel, vacio) => `<option value="">${vacio}</option>` + CATEGORIAS_MP.map(c => `<option${c === sel ? ' selected' : ''}>${esc(c)}</option>`).join('');
+        const opciones = (sel, vacio) => `<option value="">${vacio}</option>` + [...CATEGORIAS_MP].sort((x, y) => x.localeCompare(y, 'es', { sensitivity: 'base' })).map(c => `<option${c === sel ? ' selected' : ''}>${esc(c)}</option>`).join('');
         abrirModal(`<div class="form-rc"><h2>Categorizar materias primas</h2>
             <p>${pend.length} materia${pend.length === 1 ? '' : 's'} prima${pend.length === 1 ? '' : 's'} sin categoría. Dejé una sugerencia según su uso: confírmala o cámbiala. La categoría principal define el color. <b>Los excipientes no se suben</b>: las que parecen excipientes ya salen marcadas como "No subir".</p>
             <div style="max-height:55vh;overflow:auto">${pend.map((m, i) => `<div style="border-bottom:1px solid #e2e6ea;padding:8px 0">
