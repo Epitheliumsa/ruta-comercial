@@ -2576,5 +2576,32 @@ window.CIRCULARES = [
   ],
   "todos": false,
   "interna": false
+ },
+ {
+  "c": "2026-048",
+  "tipo": "Colocación",
+  "nombre": "Descuento del 5% antes de IVA para pedido único de Hydrafort pH5 Ultrahumectante Crema x 250 g – Nova Lup",
+  "grupo": "Producto Terminado",
+  "dirigida": "Nova Lup, Karen Viviana Rojas Chala",
+  "producto": "[PT0004] Hydrafort pH5 Ultrahumectante Crema x 250 g",
+  "ini": "2026-12-15",
+  "fin": "2026-12-16",
+  "objetivo": "Otorgar al cliente Nova Lup – Karen Viviana Rojas Chala (canal 70) un 5% de descuento antes de IVA para un único pedido de 240 unidades del producto [PT0004] Hydrafort pH5 Ultrahumectante Crema x 250 g, cargado entre el 15 y el 16 de diciembre de 2026.",
+  "resumen": "Se aprueba un descuento del 5% antes de IVA, exclusivo para Nova Lup – Karen Viviana Rojas Chala, sobre un único pedido de 240 unidades del producto [PT0004] Hydrafort pH5 Ultrahumectante Crema x 250 g. El descuento no aplica a otros clientes, productos ni pedidos adicionales. El pedido se gestiona a través de Odoo y debe quedar cargado en el sistema únicamente entre el 15 y el 16 de diciembre de 2026; pasada esta fecha no aplica el descuento. Una vez cargado el pedido, se informa a Gerencia mediante mensaje, adjuntando la presente circular, para la aplicación del descuento. El descuento aplica una sola vez.",
+  "obs": "Pedido único de 240 unidades; 5% antes de IVA; exclusivo para Nova Lup. Seguimiento: verificar en Odoo que el pedido quede cargado con 240 unidades y con el 5% de descuento aplicado.",
+  "pdf": "https://drive.google.com/file/d/13QZhduQwUt9g7xffr0W6KPEVv-O5owAr/view?usp=drive_link",
+  "productos": [
+   {
+    "c": "PT0004",
+    "n": "Hydrafort pH5 Ultrahumectante Crema x 250 g"
+   }
+  ],
+  "canales": [],
+  "clientes": [
+   "Nova lup, Karen Viviana Rojas Chala"
+  ],
+  "excluidos": [],
+  "todos": false,
+  "interna": false
  }
 ];
