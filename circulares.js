@@ -2603,5 +2603,27 @@ window.CIRCULARES = [
   "excluidos": [],
   "todos": false,
   "interna": false
+ },
+ {
+  "c": "2026-049",
+  "tipo": "Apoyo comercial",
+  "nombre": "Apoyo comercial – Nova Lup",
+  "grupo": "N/A",
+  "dirigida": "Nova Lup, Karen Viviana Rojas Chala",
+  "producto": "N/A",
+  "ini": "2026-12-17",
+  "fin": "2026-12-22",
+  "objetivo": "Brindar un apoyo comercial al distribuidor Nova Lup – Karen Viviana Rojas Chala (canal 70) por valor de $200.000 COP mediante Nota Crédito (NC), para apoyar su cena de fin de año como espacio de integración, fidelización y cierre comercial, con el fin de afianzar el compromiso mutuo, reforzar la lealtad hacia el portafolio y proyectar una relación sostenible para el próximo período comercial.",
+  "resumen": "Apoyo comercial otorgado al distribuidor mediante Nota Crédito (NC) por $200.000, aplicada entre el 17 y el 22 de diciembre de 2026 para apoyar su cena de fin de año, orientado a fortalecer la alianza estratégica, reconocer la gestión comercial y consolidar el compromiso mutuo con el desarrollo del negocio. La NC queda disponible en cartera para ser cruzada como indique el cliente.",
+  "obs": "Nota Crédito de $200.000 a Nova Lup, cargada a cartera entre el 17 y el 22 de diciembre de 2026. Argumentación al cliente: \"Cerramos el año junto a usted y queremos acompañar su cena de fin de año con un apoyo comercial de $200.000 en Nota Crédito... ¿Cómo prefiere que crucemos la Nota Crédito en su cartera?\"",
+  "pdf": "",
+  "productos": [],
+  "canales": [],
+  "clientes": [
+   "Nova lup, Karen Viviana Rojas Chala"
+  ],
+  "excluidos": [],
+  "todos": false,
+  "interna": false
  }
 ];
